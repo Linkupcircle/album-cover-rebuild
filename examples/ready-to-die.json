@@ -1,0 +1,55 @@
+{
+  "slug": "rtd-cover-rebuild",
+  "album": "The Notorious B.I.G. - Ready to Die (Bad Boy, 1994)",
+  "keyFile": "../../_secrets/sume.key",
+  "assetsDir": "assets/ready-to-die",
+  "workDir": "build/ready-to-die",
+  "output": "build/ready-to-die/reel.mp4",
+  "cover": "assets/ready-to-die/real-cover.jpg",
+  "audio": "assets/ready-to-die/song.m4a",
+  "audioStart": 0,
+  "font": "../fonts/Montserrat.ttf",
+  "focus": [0.472, 0.525],
+  "refUrls": [
+    "<public URL of a tight crop of the subject's face from the cover>",
+    "<public URL of the cover subject on a clean 9:16 white plate (cover extended, no text)>",
+    "<public URL of the real cover>"
+  ],
+  "subject": "the EXACT same baby boy from the reference photos - same child, same face, a perfect likeness. He is a soft chubby baby about 12 months old with smooth even brown baby skin (no freckles, no blemishes, no muscle definition, round soft belly and padded little arms). Hair: a compact dense round afro of very fine tight coils that forms a soft fuzzy ball about one and a half times the width of his face, low rounded hairline, ears mostly hidden. NOT a tall afro, NOT loose curls. Face: round with full cheeks, small soft chin, small broad button nose. Expression: calm heavy-lidded eyes, faintly raised skeptical eyebrows, closed lips pushed forward in a small unimpressed pout. NOT smiling, mouth closed. Pose copied from the reference: sitting on the floor leaning slightly forward, legs loosely crossed, one foot with its sole toward the camera, hands resting on his foot. He wears only a plain white cloth diaper that is barely visible behind his legs.",
+  "look": " 1994 medium format film photo, warm amber-brown color grade close to the reference print tone, soft diffused strobe light, fine film grain, photorealistic documentary behind-the-scenes still. No text, no letters, no logos, no watermark. Vertical 9:16 frame.",
+  "takes": ["a", "b"],
+  "stills": {
+    "close": "Eye-level medium shot at the 1994 photo shoot, framed from just above his afro down to his feet, {SUBJECT} He fills most of the frame on white seamless paper, his face large, sharp and fully visible, eyes looking at the camera. At the very top edge a stylist's hand with a wide-tooth afro pick has just lifted away from his hair.{LOOK}",
+    "wide": "Medium-wide behind-the-scenes photo of the 1994 shoot in a New York photo studio. In the center, on a white seamless paper sweep, sits {SUBJECT} He is clearly visible and fills about a third of the frame height, facing the camera. Around the edges: a photographer kneeling at a medium format camera on a tripod, an assistant holding a white bounce card, softbox strobes on stands, cables taped to the floor.{LOOK}",
+    "ots": {
+      "prompt": "Same 1994 photo shoot as reference image 1, now seen from directly behind the SAME photographer from reference image 1 (same man, same clothes, same hair) as he kneels at the same medium format camera on a tripod. His shoulder and the back of the camera fill only the lower left corner. Beyond it, large and in sharp focus in the center of the frame, sits {SUBJECT} His face is fully visible, looking toward the lens.{LOOK}",
+      "refs": ["still:widea", "still:closea"]
+    }
+  },
+  "keep": "The baby keeps exactly the same face, the same compact round afro and the same closed-mouth unimpressed pout the whole time. He never smiles and never opens his mouth. Only tiny natural movements: a slow blink, a slight breath, a very small head tilt.",
+  "style": "Realistic 1994 behind-the-scenes documentary footage, warm film color, fine grain, smooth slow camera move, no text on screen. Sound: quiet studio room tone, camera shutter clicks and strobe pops, no music, no speech.",
+  "clips": {
+    "open": { "model": "kling-3", "duration": 5, "image": "<public URL of the clean 9:16 white plate>", "prompt": "The still sepia photograph of the baby on pure white slowly comes to life: warm natural color blooms in, he breathes and blinks. The camera slowly and steadily pulls back to reveal the 1994 New York photo studio around him: the white paper sweep, a photographer kneeling at a tripod camera, softbox strobes." },
+    "close": { "model": "kling-3", "duration": 5, "image": "still:closea", "prompt": "The hand with the afro pick at the top edge moves out of frame. The calm baby sits still, slowly blinks and looks at the camera. One soft studio flash. Very slow push-in." },
+    "ots": { "model": "kling-3", "duration": 5, "image": "still:otsa", "prompt": "Over the photographer's shoulder he takes a picture and the studio light flashes twice. The calm baby on the white backdrop holds still and looks at the lens. Subtle slow push-in." },
+    "return": { "model": "gemini-omni-flash-1.2", "duration": 6, "image": "still:widea", "end_image": "<public URL of the clean 9:16 white plate>", "prompt": "Slow smooth push-in from the wide studio view toward the baby sitting on the white paper. The crew, tripod and strobes slide out of frame as the camera moves closer, until only the baby on pure white remains, centered and still. In the final second the color drains into a warm sepia tone and the frame freezes like a finished photograph." }
+  },
+  "timeline": [
+    { "type": "cover", "dur": 1.5, "z0": 1.0, "z1": 1.06, "from": "center", "to": "center" },
+    { "type": "cover", "dur": 1.1, "z0": 1.06, "z1": 4.2, "from": "center", "to": "focus", "flashOut": 0.3 },
+    { "type": "clip", "src": "clip-open.mp4", "in": 0.0, "out": 5.0, "flashIn": 0.4 },
+    { "type": "clip", "src": "clip-close.mp4", "in": 1.6, "out": 3.9, "flashIn": 0.15 },
+    { "type": "clip", "src": "clip-ots.mp4", "in": 0.2, "out": 3.2, "flashIn": 0.15 },
+    { "type": "clip", "src": "clip-return.mp4", "in": 0.3, "out": 5.0, "flashIn": 0.15, "flashOut": 0.28 },
+    { "type": "cover", "dur": 1.7, "z0": 1.95, "z1": 1.0, "from": "focus", "to": "center", "flashIn": 0.4 },
+    { "type": "cover", "dur": 2.6, "z0": 1.0, "z1": 1.02, "from": "center", "to": "center" }
+  ],
+  "captions": [
+    { "seg": 2, "from": 0.35, "to": 2.7, "pos": "low", "lines": ["THE READY TO DIE BABY", "WASN'T BIGGIE"] },
+    { "seg": 2, "from": 2.7, "pos": "top", "lines": ["BAD BOY CAST A BABY", "THAT LOOKED LIKE BIG"] },
+    { "seg": 3, "from": 0.15, "pos": "low", "lines": ["HIS NAME IS", "KEITHROY YEARWOOD"] },
+    { "seg": 4, "from": 0.15, "pos": "top", "lines": ["HE WAS PAID $150", "ONE TIME"] },
+    { "seg": 5, "from": 0.15, "to": 2.2, "pos": "top", "lines": ["NOBODY KNEW HIS NAME", "UNTIL 2011"] },
+    { "seg": 5, "from": 2.2, "to": 4.2, "pos": "top", "pink": true, "tag": "COMMENT BELOW", "lines": ["WHAT COVER SHOULD", "WE REBUILD NEXT?"] }
+  ]
+}
