@@ -1,7 +1,8 @@
-// Album Cover Rebuild - AI "making-of" reel pipeline (config driven).
-// Format: open on the real iconic cover -> push into the subject -> white strobe flash -> AI behind-the-scenes
-// footage of the "shoot" (image-to-image stills -> image-to-video clips) with verified-fact captions ->
-// flash back -> hold the real cover. The song plays the whole way through.
+// Iconic Rebuild (album covers, famous photos, iconic moments) - AI "making-of" reel pipeline (config driven).
+// Format: open on the real iconic image -> push into the subject -> white strobe flash -> AI behind-the-scenes
+// footage of the moment (image-to-image stills -> image-to-video clips) with verified-fact captions ->
+// flash back -> hold the real image. The song or the moment's own audio plays the whole way through.
+// Config: "hero" (or legacy "cover") = the real image, any aspect ratio; "focus" = subject centre on that image.
 //
 // Usage (Node 18+, ffmpeg, Chrome/Chromium for captions):
 //   node cover-rebuild.mjs <config.json> stills [shotName ...]   generate likeness stills (Sume nano-banana-3)
@@ -110,12 +111,19 @@ function build() {
   const u = (p) => pathToFileURL(p).href;
   const ENC = ['-an', '-c:v', 'libx264', '-crf', '15', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-r', String(FPS)];
 
-  // real cover on white, 2x supersampled so the zooms stay sharp
-  const CANVAS = path.join(WORK, 'canvas.png');
-  ff(['-i', rel(CFG.cover), '-vf', `scale=${2 * W}:${2 * W}:flags=lanczos,pad=${2 * W}:${2 * Hh}:0:${(2 * Hh - 2 * W) / 2}:color=white`, CANVAS]);
-  // focus point given on the square cover (0-1) -> convert to canvas coords
-  const [fx, fyCover] = CFG.focus || [0.5, 0.5];
-  const FOCUS = [fx, ((2 * Hh - 2 * W) / 2 + fyCover * 2 * W) / (2 * Hh)];
+  // the real iconic image (album cover, famous photo or a frame from a famous moment), any aspect ratio,
+  // fitted inside a 9:16 canvas on `background` (default white), 2x supersampled so the zooms stay sharp
+  const HERO = rel(CFG.hero || CFG.cover);
+  const BG = CFG.background || 'white';
+  const FIT = path.join(WORK, 'hero-fit.png'), CANVAS = path.join(WORK, 'canvas.png');
+  ff(['-i', HERO, '-vf', `scale=${2 * W}:${2 * Hh}:force_original_aspect_ratio=decrease:flags=lanczos`, FIT]);
+  const ihdr = fs.readFileSync(FIT); // PNG IHDR: width at byte 16, height at byte 20
+  const iw = ihdr.readUInt32BE(16), ih = ihdr.readUInt32BE(20);
+  const ox = Math.floor((2 * W - iw) / 2), oy = Math.floor((2 * Hh - ih) / 2);
+  ff(['-i', FIT, '-vf', `pad=${2 * W}:${2 * Hh}:${ox}:${oy}:color=${BG}`, CANVAS]);
+  // focus point given on the source image (0-1, x then y) -> convert to canvas coords
+  const [fxImg, fyImg] = CFG.focus || [0.5, 0.5];
+  const FOCUS = [(ox + fxImg * iw) / (2 * W), (oy + fyImg * ih) / (2 * Hh)];
   const C = { center: [0.5, 0.5], focus: FOCUS };
   const flashOut = (st, d) => `,fade=t=out:st=${st}:d=${d}:color=white`;
   const flashIn = (d) => `,fade=t=in:st=0:d=${d}:color=white`;
@@ -125,7 +133,7 @@ function build() {
     const name = `s${i}.mp4`;
     let fades = '';
     if (s.flashIn) fades += flashIn(s.flashIn);
-    if (s.type === 'cover') {
+    if (s.type === 'cover' || s.type === 'hero') {
       const n = Math.round(s.dur * FPS);
       if (s.flashOut) fades += flashOut((s.dur - s.flashOut).toFixed(3), s.flashOut);
       const p = `(1-cos(PI*min(on/${n - 1},1)))/2`;
