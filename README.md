@@ -1,8 +1,12 @@
-# Album Cover Rebuild
+# Album Cover Rebuild (works for any iconic image or moment)
 
-An agent skill and a small Node script for one short-video format: open on a real, iconic album cover, push into the
-subject, flash into AI "behind-the-scenes" footage of the shoot that was never filmed, tell one verified secret
-about the cover in short captions, then flash back to the real cover. The song plays the whole way through.
+An agent skill and a small Node script for one short-video format: open on a real, iconic image, push into the
+subject, flash into AI "behind-the-scenes" footage of the moment that was never filmed, tell one verified secret
+about it in short captions, then flash back to the real image. The song plays the whole way through.
+
+The image does not have to be an album cover. It works the same for a famous music photo or a still from an iconic
+moment (a performance, an award show, a music video). Set `hero` to the image (any aspect ratio; it is fitted
+into the 9:16 frame on `background`) and `focus` to the subject's centre on it.
 
 We first made it for the Ready to Die cover (the baby who wasn't Biggie) at [Aluxe Room](https://aluxeroom.com),
 a recording studio in Queens, NY, and it is now a weekly series for us.
