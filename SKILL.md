@@ -1,24 +1,35 @@
 ---
 name: album-cover-rebuild
-description: Make an "AI making-of" Reel / TikTok for an iconic album cover - open on the real cover, push into the subject, flash into AI behind-the-scenes footage of the shoot that was never filmed, tell one verified secret about the cover in short captions, then flash back to the real cover. The song plays the whole time. Proven format (Ready to Die baby reel, Aluxe Room, Dec 2026).
+description: Make an "AI making-of" Reel / TikTok for an ICONIC IMAGE - an album cover, a famous music photo, or an iconic music moment (a performance, award-show, video or studio moment). Open on the real image, push into the subject, flash into AI behind-the-scenes footage of the moment that was never filmed, tell one verified secret in short captions, then flash back to the real image. The song plays the whole time. Proven format (Ready to Die baby reel, Aluxe Room, Dec 2026).
 triggers:
-  - "rebuild an album cover", "AI making-of", "behind the scenes of the <album> cover"
-  - the weekly COVER REBUILD slot in a posting calendar
-  - commenters asking "do <album> next" on an earlier cover rebuild
-version: 1.0 (2026-12-10)
+  - "rebuild an album cover", "rebuild an iconic moment / photo", "AI making-of", "behind the scenes of <cover / photo / moment>"
+  - the weekly ICONIC REBUILD (Cover Rebuild Thursday) slot in a posting calendar
+  - commenters asking "do <album / moment> next" on an earlier rebuild
+version: 1.1 (2026-12-11) - widened from album covers to any iconic image or moment
 license: MIT
 requires:
   - Node 18+ (global fetch), ffmpeg, Chrome or Chromium (captions are rendered as transparent PNGs)
   - An image model that takes reference images (default google/nano-banana-3 via Sume) and an image-to-video model (default kling-3 / gemini-omni-flash-1.2 via the Sume video router). Any provider works if you swap the two fetch calls.
 ---
 
-# Album Cover Rebuild - AI making-of reel
+# Iconic Rebuild (album covers, famous photos, iconic moments) - AI making-of reel
+
+The source does NOT have to be an album cover. Anything people recognise in one frame works the same way:
+- **Album cover** - Ready to Die, Illmatic, Nevermind. The "shoot" is the photo session.
+- **Famous music photo** - a press, magazine or candid photo everyone has seen (Gordon Parks' "A Great Day in
+  Hip Hop" group shot, a classic magazine cover, a famous studio or backstage photo). The "shoot" is the moment the photo
+  was taken.
+- **Iconic moment** - a performance, award show, music video or studio moment (a famous stage entrance, a viral
+  award-show moment, a landmark video scene, the session where a classic was recorded). Use one still frame of it
+  as the hero image; the AI footage shows what was happening around it, just before and just after.
+In the config, `hero` is the real image (any aspect ratio, `cover` still works) and `focus` is the subject's
+centre on that image. Wording below says "cover" for short; read it as "the iconic image".
 
 ## Why it works
 - The first frame is a cover everyone already knows, so people stop before reading anything.
 - The reel promises a secret ("the baby wasn't Biggie") and pays it off with one real fact per shot.
 - It ends where it started, on the cover, so the loop is seamless and rewatches count.
-- The closing question ("What cover should we rebuild next?") turns the comments into the next post ideas.
+- The closing question ("What cover should we rebuild next?" or "What moment should we rebuild next?") turns the comments into the next post ideas.
 
 ## Structure (about 20-24 s, 9:16, 1080x1920)
 | Time | Shot | How |
@@ -59,11 +70,16 @@ face shape, nose, eyes, mouth, expression, pose copied from the cover, clothing.
 Always pass the face crop + clean plate + cover as references. Use kling-3 for face-critical shots: it held the face
 better than gemini, and gemini rejected some close-ups of a child under its content policy.
 
-## Choosing a cover
-Good: one clear human subject or scene, instantly recognised, with a real story behind the shoot (Ready to Die,
-Illmatic, Nevermind, Get Rich or Die Tryin', The Chronic, Born in the U.S.A.). Rotate eras and genres.
-Skip: covers that are only typography or abstract art (nothing to "shoot"), covers whose story is a death, a crime
-or a court case, and anything that would need sexual or violent imagery.
+## Choosing the image (cover, photo or moment)
+Good: one clear human subject or scene, instantly recognised, with a real story behind it. Covers: Ready to Die,
+Illmatic, Nevermind, Get Rich or Die Tryin', The Chronic, Born in the U.S.A. Photos and moments: a famous backstage
+or studio photo, a landmark performance or award-show moment, an iconic music-video scene. Rotate eras, genres and
+the three types (cover / photo / moment) so the series doesn't feel like one trick.
+Skip: images that are only typography or abstract art (nothing to "shoot"), anything whose story is a death, a
+crime, an injury or a court case, private or paparazzi moments of real people, and anything that would need sexual
+or violent imagery. For moments with adult public figures, the AI footage recreates the scene around the known
+image only; never put words in their mouths or show them doing something that didn't happen.
+For a moment, the audio can be the song performed or the track tied to it; still keep the song the whole way.
 
 ## QA checklist before posting
 - [ ] Opens and closes on the real cover; white flash on every cut into and out of the AI footage.
